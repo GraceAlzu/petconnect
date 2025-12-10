@@ -971,10 +971,8 @@ async function cargarProducto() {
                                 <i class="fa-solid fa-truck-fast"></i>
                                 Envío gratis
                             </span>
-                            <span class="flex items-center gap-2 text-purple-600">
-                                <i class="fa-solid fa-chart-line"></i>
-                                ${ventas} vendidos
-                            </span>
+
+                            
                         </div>
 
                         <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-purple-50 to-white rounded-xl border border-purple-200 shadow-sm mb-6">
@@ -989,18 +987,10 @@ async function cargarProducto() {
                                 <p class="text-gray-500">
                                     <i class="fa-solid fa-store mr-1"></i> Vendedor certificado en PetConnect
                                 </p>
-                                <div class="flex items-center gap-2 mt-1">
-                                    <span class="text-yellow-600">
-                                        <i class="fas fa-star"></i> 4.8
-                                    </span>
-                                    <span class="text-gray-400">•</span>
-                                    <span class="text-gray-600">${ventasVendedor} ventas</span>
-                                </div>
+                                
                             </div>
                             
-                            <button class="px-4 py-2 border border-purple-300 text-purple-700 rounded-lg hover:bg-purple-50 transition">
-                                <i class="fa-solid fa-comment-dots mr-2"></i> Contactar
-                            </button>
+                            
                         </div>
 
                     </div>
