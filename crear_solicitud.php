@@ -1,0 +1,32 @@
+<?php
+session_start();
+require_once 'db_config.php';
+
+header('Content-Type: application/json');
+
+if (!isset($_SESSION['user_id'])) {
+    echo json_encode(['success' => false, 'error' => 'No autenticado']);
+    exit;
+}
+
+$data = json_decode(file_get_contents('php://input'), true);
+$usuario_id = $_SESSION['user_id'];
+$mascota_id = $data['mascota_id'];
+
+try {
+    $check_stmt = $pdo->prepare("SELECT id FROM solicitudes_adopcion WHERE usuario_id = ? AND mascota_id = ?");
+    $check_stmt->execute([$usuario_id, $mascota_id]);
+    
+    if ($check_stmt->rowCount() > 0) {
+        echo json_encode(['success' => true, 'message' => 'Ya existe']);
+        exit;
+    }
+
+    $stmt = $pdo->prepare("INSERT INTO solicitudes_adopcion (usuario_id, mascota_id, estado) VALUES (?, ?, 'pendiente')");
+    $stmt->execute([$usuario_id, $mascota_id]);
+    
+    echo json_encode(['success' => true]);
+} catch (PDOException $e) {
+    echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+}
+?>

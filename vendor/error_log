@@ -1,0 +1,6 @@
+[04-Dec-2025 18:44:50 America/Santiago] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.2.0". You are running 8.1.33. in /home/grangcl/public_html/petconnect/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/grangcl/public_html/petconnect/vendor/composer/autoload_real.php(25): require()
+#1 /home/grangcl/public_html/petconnect/vendor/autoload.php(22): ComposerAutoloaderInitba93c286d5737bf5d4ec506a2bd17518::getLoader()
+#2 {main}
+  thrown in /home/grangcl/public_html/petconnect/vendor/composer/platform_check.php on line 22

@@ -1,0 +1,218 @@
+<!-- includes/header.html -->
+
+
+
+
+
+<style>
+    
+    .nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+.header-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-down {
+    animation: slideDown 0.25s ease-out;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fade .2s ease-out;
+}
+
+</style>
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+
+    <!-- LOGO -->
+    <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='index.html'">
+      <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">
+        <span class="text-indigo-600 text-xl">  <img src="../logo3.png" alt="Particular" class="w-6 h-6">
+</span>
+      </div>
+      <h1 class="text-2xl font-bold text-gray-800">PetConnect</h1>
+    </div>
+
+    <!-- LINKS -->
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="nav-link font-medium text-gray-700">Inicio</a>
+      <a href="adoptar.html" class="nav-link font-medium text-gray-700">Adoptar</a>
+      <a href="marketplace.html" class="nav-link font-medium text-gray-700">Marketplace</a>
+      <a href="fundaciones.html" class="nav-link font-medium text-gray-700">Fundaciones</a>
+      <a href="blog.html" class="nav-link font-medium text-gray-700">Blog</a>
+    </nav>
+
+    <!-- MENÚ SIN SESIÓN -->
+    <div id="menuInvitado" class="hidden md:flex gap-4">
+      <a href="login.html" class="px-4 py-2 text-gray-700 font-medium hover:text-indigo-600">Iniciar sesión</a>
+      <a href="register.html" class="btn-primary px-4 py-2 rounded-lg font-medium">Registrarse</a>
+    </div>
+
+    <!-- MENÚ CON SESIÓN -->
+    <div id="menuUsuario" class="hidden md:flex items-center gap-4">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='panel-adoptante.html'">
+        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
+          <span id="avatarLetra" class="text-indigo-600 font-bold"></span>
+        </div>
+        <span id="nombreUsuario" class="font-medium text-gray-700"></span>
+      </div>
+
+      <button id="logoutBtn" class="px-4 py-2 text-gray-600 hover:text-red-600 transition-colors">
+        Cerrar sesion
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('✅ DOM completamente cargado - Solo una vez');
+        
+        // Configurar dropdown del perfil
+        const perfilBtn = document.getElementById('perfilBtn');
+        const perfilMenu = document.getElementById('perfilMenu');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        if (perfilBtn && perfilMenu) {
+            console.log('✅ Elementos del dropdown encontrados');
+            
+            perfilBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                perfilMenu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!perfilBtn.contains(e.target) && !perfilMenu.contains(e.target)) {
+                    perfilMenu.classList.add('hidden');
+                }
+            });
+
+            perfilMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    window.location.href = 'logout.php';
+                });
+            }
+        }
+        
+        // Cargar datos
+        cargarUsuario();
+        cargarMascotas();
+        cargarFundacionesCercanas();
+        
+        // Configurar eventos de filtros
+        document.getElementById('aplicarFiltros').addEventListener('click', filtrarMascotas);
+        document.getElementById('limpiarFiltros').addEventListener('click', () => {
+            document.getElementById('filtroEspecie').value = '';
+            document.getElementById('filtroTamaño').value = '';
+            document.getElementById('filtroEdad').value = '';
+            document.getElementById('filtroGenero').value = '';
+            document.getElementById('searchInput').value = '';
+            filteredMascotas = [...allMascotas];
+            mostrarMascotasPagina(1);
+        });
+        
+        document.getElementById('resetBusqueda').addEventListener('click', () => {
+            document.getElementById('filtroEspecie').value = '';
+            document.getElementById('filtroTamaño').value = '';
+            document.getElementById('filtroEdad').value = '';
+            document.getElementById('filtroGenero').value = '';
+            document.getElementById('searchInput').value = '';
+            filteredMascotas = [...allMascotas];
+            mostrarMascotasPagina(1);
+        });
+        
+        // Búsqueda en tiempo real
+        document.getElementById('searchInput').addEventListener('input', debounce(filtrarMascotas, 300));
+        
+        // Configurar paginación
+        document.getElementById('prevPage').addEventListener('click', () => {
+            if (currentPage > 1) mostrarMascotasPagina(currentPage - 1);
+        });
+        
+        document.getElementById('nextPage').addEventListener('click', () => {
+            const totalPages = Math.ceil(filteredMascotas.length / itemsPerPage);
+            if (currentPage < totalPages) mostrarMascotasPagina(currentPage + 1);
+        });
+        
+        // Configurar cierre del modal
+        const closeModalBtn = document.querySelector('#modalMascota .close-modal');
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', cerrarModal);
+        }
+        
+        // Cerrar modal al hacer clic fuera
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modalMascota')) {
+                cerrarModal();
+            }
+            if (e.target === document.getElementById('modalChat')) {
+                if (typeof cerrarModalChat === 'function') {
+                    cerrarModalChat();
+                }
+            }
+        });
+        
+        // Configurar enlaces de navegación
+        document.getElementById('explorarLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('mascotas').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('favoritesLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (userFavorites.length === 0) {
+                showNotification('No tienes mascotas en favoritos', 'info');
+                return;
+            }
+            filteredMascotas = allMascotas.filter(m => userFavorites.includes(m.id));
+            mostrarMascotasPagina(1);
+            document.getElementById('mascotas').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('solicitudesLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            mostrarMisSolicitudes();
+        });
+    });
+    
+    // Abrir/cerrar menú mobile
+const mobileBtn = document.getElementById("mobileMenuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+mobileBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+});
+
+</script>
