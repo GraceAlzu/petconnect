@@ -6543,3 +6543,40 @@ Stack trace:
 #0 {main}
   thrown in /home/grangcl/public_html/petconnect/generar_pdf.php on line 89
 [10-Dec-2025 14:27:59 America/Santiago] PHP Warning:  Undefined array key "user_id" in /home/grangcl/public_html/petconnect/dashboard.php on line 10
+[10-Dec-2025 15:09:32 America/Santiago] PHP Warning:  Undefined array key "user_id" in /home/grangcl/public_html/petconnect/dashboard.php on line 10
+[10-Dec-2025 15:44:51 America/Santiago] PHP Warning:  Undefined array key "user_id" in /home/grangcl/public_html/petconnect/dashboard.php on line 10
+[10-Dec-2025 16:11:45 America/Santiago] PHP Warning:  Undefined variable $fundacion in /home/grangcl/public_html/petconnect/dashboard.php on line 1808
+[10-Dec-2025 16:11:45 America/Santiago] PHP Warning:  Trying to access array offset on null in /home/grangcl/public_html/petconnect/dashboard.php on line 1808
+[10-Dec-2025 16:11:45 America/Santiago] PHP Warning:  Undefined variable $fundacion in /home/grangcl/public_html/petconnect/dashboard.php on line 1810
+[10-Dec-2025 16:11:45 America/Santiago] PHP Warning:  Trying to access array offset on null in /home/grangcl/public_html/petconnect/dashboard.php on line 1810
+[10-Dec-2025 16:11:45 America/Santiago] PHP Warning:  Undefined variable $fundacion in /home/grangcl/public_html/petconnect/dashboard.php on line 1811
+[10-Dec-2025 16:11:45 America/Santiago] PHP Warning:  Trying to access array offset on null in /home/grangcl/public_html/petconnect/dashboard.php on line 1811
+[10-Dec-2025 16:11:45 America/Santiago] PHP Warning:  Undefined variable $fundacion in /home/grangcl/public_html/petconnect/dashboard.php on line 1812
+[10-Dec-2025 16:11:45 America/Santiago] PHP Warning:  Trying to access array offset on null in /home/grangcl/public_html/petconnect/dashboard.php on line 1812
+[10-Dec-2025 16:12:04 America/Santiago] PHP Warning:  Undefined variable $fundacion in /home/grangcl/public_html/petconnect/dashboard.php on line 1808
+[10-Dec-2025 16:12:04 America/Santiago] PHP Warning:  Trying to access array offset on null in /home/grangcl/public_html/petconnect/dashboard.php on line 1808
+[10-Dec-2025 16:12:04 America/Santiago] PHP Warning:  Undefined variable $fundacion in /home/grangcl/public_html/petconnect/dashboard.php on line 1810
+[10-Dec-2025 16:12:04 America/Santiago] PHP Warning:  Trying to access array offset on null in /home/grangcl/public_html/petconnect/dashboard.php on line 1810
+[10-Dec-2025 16:12:04 America/Santiago] PHP Warning:  Undefined variable $fundacion in /home/grangcl/public_html/petconnect/dashboard.php on line 1811
+[10-Dec-2025 16:12:04 America/Santiago] PHP Warning:  Trying to access array offset on null in /home/grangcl/public_html/petconnect/dashboard.php on line 1811
+[10-Dec-2025 16:12:04 America/Santiago] PHP Warning:  Undefined variable $fundacion in /home/grangcl/public_html/petconnect/dashboard.php on line 1812
+[10-Dec-2025 16:12:04 America/Santiago] PHP Warning:  Trying to access array offset on null in /home/grangcl/public_html/petconnect/dashboard.php on line 1812
+[10-Dec-2025 16:16:10 America/Santiago] PHP Warning:  Undefined variable $usuarioId in /home/grangcl/public_html/petconnect/dashboard.php on line 2702
+[10-Dec-2025 16:16:10 America/Santiago] PHP Warning:  Undefined variable $usuarioId in /home/grangcl/public_html/petconnect/dashboard.php on line 2743
+[10-Dec-2025 16:24:36 America/Santiago] PHP Warning:  Undefined array key "user_id" in /home/grangcl/public_html/petconnect/dashboard.php on line 10
+[10-Dec-2025 20:39:23 America/Santiago] PHP Warning:  file_get_contents(https://nzivxplcmbswmdcvtxha.supabase.co/rest/v1/ordenes_detalle?orden_id=eq.7d58ab8c-d0c5-4514-9344-2d42b494dff1&amp;select=*): Failed to open stream: HTTP request failed! HTTP/1.1 404 Not Found
+ in /home/grangcl/public_html/petconnect/generar_pdf.php on line 35
+[10-Dec-2025 20:39:23 America/Santiago] PHP Warning:  require_once(tcpdf/tcpdf.php): Failed to open stream: No such file or directory in /home/grangcl/public_html/petconnect/generar_pdf.php on line 89
+[10-Dec-2025 20:39:23 America/Santiago] PHP Fatal error:  Uncaught Error: Failed opening required 'tcpdf/tcpdf.php' (include_path='.:/opt/alt/php84/usr/share/pear:/opt/alt/php84/usr/share/php:/usr/share/pear:/usr/share/php') in /home/grangcl/public_html/petconnect/generar_pdf.php:89
+Stack trace:
+#0 {main}
+  thrown in /home/grangcl/public_html/petconnect/generar_pdf.php on line 89
+[10-Dec-2025 20:39:27 America/Santiago] PHP Warning:  file_get_contents(https://nzivxplcmbswmdcvtxha.supabase.co/rest/v1/ordenes_detalle?orden_id=eq.7d58ab8c-d0c5-4514-9344-2d42b494dff1&amp;select=*): Failed to open stream: HTTP request failed! HTTP/1.1 404 Not Found
+ in /home/grangcl/public_html/petconnect/generar_pdf.php on line 35
+[10-Dec-2025 20:39:27 America/Santiago] PHP Warning:  require_once(tcpdf/tcpdf.php): Failed to open stream: No such file or directory in /home/grangcl/public_html/petconnect/generar_pdf.php on line 89
+[10-Dec-2025 20:39:27 America/Santiago] PHP Fatal error:  Uncaught Error: Failed opening required 'tcpdf/tcpdf.php' (include_path='.:/opt/alt/php84/usr/share/pear:/opt/alt/php84/usr/share/php:/usr/share/pear:/usr/share/php') in /home/grangcl/public_html/petconnect/generar_pdf.php:89
+Stack trace:
+#0 {main}
+  thrown in /home/grangcl/public_html/petconnect/generar_pdf.php on line 89
+[11-Dec-2025 08:55:48 America/Santiago] PHP Warning:  Undefined array key "user_id" in /home/grangcl/public_html/petconnect/dashboard.php on line 10
+[13-Dec-2025 15:14:14 America/Santiago] PHP Warning:  Undefined array key "user_id" in /home/grangcl/public_html/petconnect/dashboard.php on line 10

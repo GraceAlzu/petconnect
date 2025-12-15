@@ -604,7 +604,7 @@ $supabase_key_js = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
         <a href="dashboard.php" class="nav-link text-white/90 hover:text-white transition font-medium">Inicio</a>
         <a href="dashboard.php#mascotas" class="nav-link text-white/90 hover:text-white transition font-medium">Adoptar</a>
         <a href="marketplace.php" class="nav-link text-white/90 hover:text-white transition font-medium">Marketplace</a>
-        <a href="dashboard.php#fundacionesCercanas" class="nav-link text-white/90 hover:text-white transition font-medium">Fundaciones</a>
+
       </nav>
 
       <!-- MENÚ DERECHA (desktop) -->
@@ -643,7 +643,7 @@ $supabase_key_js = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
       <a href="dashboard.php" class="text-white font-medium">Inicio</a>
       <a href="dashboard.php#mascotas" class="text-white font-medium">Adoptar</a>
       <a href="marketplace.php" class="text-white font-medium">Marketplace</a>
-      <a href="dashboard.php#fundacionesCercanas" class="text-white font-medium">Fundaciones</a>
+  
       <a href="mensajes.php" class="text-white font-medium">Mis Mensajes</a>
       <a href="perfil.php" class="text-white font-medium">Perfil</a>
       <button id="logoutBtnMobile" class="text-red-300 font-medium text-left">Cerrar sesión</button>

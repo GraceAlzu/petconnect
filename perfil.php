@@ -8,10 +8,6 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $usuarioId = $_SESSION['user_id'];
-
-// Configuración de la API de IA (puedes cambiar estas por las tuyas)
-define('PET_API_KEY', 'tu_api_key_aqui'); // Necesitarás registrarte en una API
-define('PET_API_URL', 'https://api.example.com/predict'); // URL de ejemplo
 ?>
 
 <!DOCTYPE html>
@@ -28,7 +24,6 @@ define('PET_API_URL', 'https://api.example.com/predict'); // URL de ejemplo
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* ESTILOS MANTENIDOS IGUAL */
         :root {
             --primary: #8B5CF6;
             --secondary: #10B981;
@@ -177,7 +172,115 @@ define('PET_API_URL', 'https://api.example.com/predict'); // URL de ejemplo
             box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
         }
         
-        /* ... (resto de estilos se mantienen igual) ... */
+        .pet-action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .pet-action-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .pet-action-btn.calendar {
+            background-color: #f0f9ff;
+            color: #0ea5e9;
+            border: 1px solid #bae6fd;
+        }
+        
+        .pet-action-btn.calendar:hover {
+            background-color: #e0f2fe;
+        }
+        
+        .pet-action-btn.medical {
+            background-color: #fef2f2;
+            color: #ef4444;
+            border: 1px solid #fecaca;
+        }
+        
+        .pet-action-btn.medical:hover {
+            background-color: #fee2e2;
+        }
+        
+        /* Estilos para el historial médico */
+        .event-card {
+            border-left: 4px solid;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .event-vacuna { border-left-color: #10b981; }
+        .event-desparasitacion { border-left-color: #f59e0b; }
+        .event-consulta { border-left-color: #3b82f6; }
+        .event-cirugia { border-left-color: #ef4444; }
+        .event-medicamento { border-left-color: #8b5cf6; }
+        .event-recordatorio { border-left-color: #6b7280; }
+        
+        .event-type-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .vacuna-badge { background-color: #d1fae5; color: #065f46; }
+        .desparasitacion-badge { background-color: #fef3c7; color: #92400e; }
+        .consulta-badge { background-color: #dbeafe; color: #1e40af; }
+        .cirugia-badge { background-color: #fee2e2; color: #991b1b; }
+        .medicamento-badge { background-color: #f3e8ff; color: #5b21b6; }
+        .recordatorio-badge { background-color: #f3f4f6; color: #374151; }
+        
+        .event-date {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .event-description {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .event-notes {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .empty-history {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+        }
+        
+        .empty-history i {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
     </style>
 </head>
 
@@ -201,10 +304,10 @@ define('PET_API_URL', 'https://api.example.com/predict'); // URL de ejemplo
 
         <!-- NAV DESKTOP -->
         <nav class="hidden md:flex gap-10 items-center absolute left-1/2 transform -translate-x-1/2">
-            <a href="dashboard.php" class="nav-link text-white/90 hover:text-white transition font-medium">Inicio</a>
+          
             <a href="dashboard.php#mascotas" class="nav-link text-white/90 hover:text-white transition font-medium">Adoptar</a>
             <a href="marketplace.php" class="nav-link text-white/90 hover:text-white transition font-medium">Marketplace</a>
-            <a href="dashboard.php#fundacionesCercanas" class="nav-link text-white/90 hover:text-white transition font-medium">Fundaciones</a>
+
         </nav>
 
         <!-- MENÚ DERECHA -->
@@ -241,7 +344,6 @@ define('PET_API_URL', 'https://api.example.com/predict'); // URL de ejemplo
         <a href="dashboard.php" class="text-white font-medium">Inicio</a>
         <a href="dashboard.php#mascotas" class="text-white font-medium">Adoptar</a>
         <a href="marketplace.php" class="text-white font-medium">Marketplace</a>
-        <a href="dashboard.php#fundacionesCercanas" class="text-white font-medium">Fundaciones</a>
         <a href="mensajes.php" class="text-white font-medium">Mis Mensajes</a>
         <a href="perfil.php" class="text-white font-medium">Perfil</a>
         <button id="logoutBtnMobile" class="text-red-300 font-medium text-left">Cerrar sesión</button>
@@ -372,7 +474,7 @@ define('PET_API_URL', 'https://api.example.com/predict'); // URL de ejemplo
     </div>
 </div>
 
-<!-- MODAL AGREGAR/EDITAR MASCOTA - CORREGIDO PARA LA TABLA CORRECTA -->
+<!-- MODAL AGREGAR/EDITAR MASCOTA -->
 <div id="modalMascota" class="modal">
     <div class="modal-content">
         <div class="bg-gradient-to-r from-purple-600 to-blue-600 p-6 text-white flex justify-between items-center">
@@ -557,8 +659,8 @@ define('PET_API_URL', 'https://api.example.com/predict'); // URL de ejemplo
             <h2 id="modalHistorialTitulo" class="text-xl font-bold">Historial Médico de <span id="petNameHistorial"></span></h2>
             <button class="close-modal text-white text-2xl hover:text-gray-200">&times;</button>
         </div>
-        <div class="p-6 overflow-y-auto" style="max-height: calc(90vh - 120px);">
-            <!-- Contenido del historial médico -->
+        <div class="p-6 overflow-y-auto" style="max-height: calc(90vh - 120px);" id="historialContent">
+            <!-- Contenido del historial médico se cargará aquí -->
         </div>
     </div>
 </div>
@@ -632,7 +734,7 @@ async function updateUser(data) {
     }
 }
 
-// ==================== FUNCIONES DE MASCOTAS - CORREGIDAS ====================
+// ==================== FUNCIONES DE MASCOTAS ====================
 
 async function loadPets() {
     try {
@@ -789,7 +891,6 @@ function openAddPetModal(petId = null) {
         document.getElementById('mascotaId').value = '';
         document.getElementById('photoPreviewContainer').classList.add('hidden');
         document.getElementById('photoUploadPlaceholder').classList.remove('hidden');
-        // Establecer campos extras en blanco
         document.getElementById('formMascota').elements['microchip'].value = '';
         document.getElementById('formMascota').elements['color_representativo'].value = '';
     }
@@ -808,7 +909,6 @@ function fillPetForm(petId) {
     
     const form = document.getElementById('formMascota');
     
-    // Mapear los campos del formulario a las columnas de la tabla
     const fieldMapping = {
         'nombre': 'nombre',
         'especie': 'especie',
@@ -842,16 +942,13 @@ async function savePet(formData) {
         const petId = document.getElementById('mascotaId').value;
         const data = Object.fromEntries(formData.entries());
         
-        // Añadir campos obligatorios
         data.usuario_id = usuarioId;
         
-        // Subir foto si existe
         if (currentFotoFile) {
             const fotoUrl = await uploadPetPhoto(currentFotoFile, petId || 'nueva');
             data.foto_url = fotoUrl;
         }
         
-        // Preparar datos para la tabla mascotas_personales
         const petData = {
             usuario_id: data.usuario_id,
             nombre: data.nombre,
@@ -872,7 +969,6 @@ async function savePet(formData) {
         console.log('Guardando mascota con datos:', petData);
         
         if (petId) {
-            // Actualizar mascota existente
             const { error } = await supabaseClient
                 .from('mascotas_personales')
                 .update(petData)
@@ -885,7 +981,6 @@ async function savePet(formData) {
             
             showNotification('Mascota actualizada correctamente', 'success');
         } else {
-            // Crear nueva mascota
             const { error } = await supabaseClient
                 .from('mascotas_personales')
                 .insert(petData);
@@ -899,12 +994,126 @@ async function savePet(formData) {
         }
         
         closePetModal();
-        await loadPets(); // Recargar la lista de mascotas
+        await loadPets();
         
     } catch (error) {
         console.error('Error completo al guardar mascota:', error);
         showNotification('Error al guardar la mascota: ' + error.message, 'error');
     }
+}
+
+// ==================== FUNCIONES DE HISTORIAL MÉDICO ====================
+
+async function openMedicalHistory(petId, petName) {
+    currentMascotaId = petId;
+    document.getElementById('petNameHistorial').textContent = petName;
+    
+    // Cargar el historial médico
+    await loadMedicalHistory(petId);
+    
+    // Mostrar el modal
+    document.getElementById('modalHistorial').style.display = 'block';
+}
+
+async function loadMedicalHistory(petId) {
+    try {
+        const historialContent = document.getElementById('historialContent');
+        historialContent.innerHTML = '<div class="text-center py-8"><i class="fas fa-spinner fa-spin text-3xl text-purple-600"></i><p class="mt-4 text-gray-600">Cargando historial médico...</p></div>';
+        
+        // Obtener los eventos de la mascota
+        const { data: eventos, error } = await supabaseClient
+            .from('eventos_mascotas')
+            .select('*')
+            .eq('mascota_id', petId)
+            .order('fecha', { ascending: false });
+        
+        if (error) {
+            console.error('Error cargando historial médico:', error);
+            historialContent.innerHTML = `
+                <div class="empty-history">
+                    <i class="fas fa-exclamation-circle text-red-400"></i>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Error al cargar el historial</h3>
+                    <p class="text-gray-500">${error.message}</p>
+                </div>
+            `;
+            return;
+        }
+        
+        if (!eventos || eventos.length === 0) {
+            historialContent.innerHTML = `
+                <div class="empty-history">
+                    <i class="fas fa-clipboard-list text-gray-300"></i>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">No hay registros médicos</h3>
+                    <p class="text-gray-500 mb-4">Aún no hay eventos médicos registrados para esta mascota.</p>
+                    <button onclick="openCalendar('${petId}', '${document.getElementById('petNameHistorial').textContent}')" class="btn-primary px-6 py-3">
+                        <i class="fas fa-calendar-plus mr-2"></i> Agregar Primer Evento
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        // Mostrar el historial
+        historialContent.innerHTML = `
+            <div class="history-header">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800">Registros Médicos</h3>
+                    <p class="text-gray-600 text-sm">${eventos.length} evento(s) registrado(s)</p>
+                </div>
+                <button onclick="openCalendar('${petId}', '${document.getElementById('petNameHistorial').textContent}')" 
+                        class="btn-primary px-4 py-2 text-sm">
+                    <i class="fas fa-plus mr-1"></i> Nuevo Evento
+                </button>
+            </div>
+            <div id="eventosList">
+                ${eventos.map(evento => `
+                    <div class="event-card event-${evento.tipo}">
+                        <div class="event-type-badge ${evento.tipo}-badge">
+                            ${getEventTypeName(evento.tipo)}
+                        </div>
+                        <div class="event-date">
+                            <i class="far fa-calendar-alt mr-1"></i>
+                            ${formatDate(evento.fecha)}
+                        </div>
+                        <div class="event-description">
+                            ${evento.descripcion}
+                        </div>
+                        ${evento.notas ? `
+                        <div class="event-notes">
+                            <strong>Notas:</strong> ${evento.notas}
+                        </div>
+                        ` : ''}
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        
+    } catch (error) {
+        console.error('Error inesperado cargando historial:', error);
+        document.getElementById('historialContent').innerHTML = `
+            <div class="empty-history">
+                <i class="fas fa-exclamation-triangle text-red-500"></i>
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Error inesperado</h3>
+                <p class="text-gray-500">Hubo un problema al cargar el historial médico.</p>
+            </div>
+        `;
+    }
+}
+
+function getEventTypeName(tipo) {
+    const tipos = {
+        'vacuna': 'Vacuna',
+        'desparasitacion': 'Desparasitación',
+        'consulta': 'Consulta Veterinaria',
+        'cirugia': 'Cirugía',
+        'medicamento': 'Medicamento',
+        'recordatorio': 'Recordatorio'
+    };
+    return tipos[tipo] || tipo;
+}
+
+function closeHistorialModal() {
+    document.getElementById('modalHistorial').style.display = 'none';
 }
 
 // ==================== FUNCIONES DE FOTOS ====================
@@ -1051,15 +1260,21 @@ function initCalendar(petId) {
                 
                 const events = data.map(event => ({
                     id: event.id,
-                    title: `${event.tipo}: ${event.descripcion}`,
+                    title: `${getEventTypeName(event.tipo)}: ${event.descripcion}`,
                     start: event.fecha,
-                    color: getEventColor(event.tipo)
+                    color: getEventColor(event.tipo),
+                    extendedProps: {
+                        notas: event.notas
+                    }
                 }));
                 
                 successCallback(events);
             } catch (error) {
                 failureCallback(error);
             }
+        },
+        eventClick: function(info) {
+            alert(`${info.event.title}\n\nNotas: ${info.event.extendedProps.notas || 'No hay notas adicionales'}`);
         },
         dateClick: function(info) {
             document.getElementById('formEvento').elements.fecha.value = info.dateStr;
@@ -1081,16 +1296,39 @@ function getEventColor(eventType) {
     return colors[eventType] || '#6b7280';
 }
 
-// ==================== FUNCIONES DE HISTORIAL MÉDICO ====================
+// ==================== FUNCIONES DE EVENTOS ====================
 
-function openMedicalHistory(petId, petName) {
-    currentMascotaId = petId;
-    document.getElementById('petNameHistorial').textContent = petName;
-    document.getElementById('modalHistorial').style.display = 'block';
+async function saveEvent(formData) {
+    try {
+        const data = Object.fromEntries(formData.entries());
+        data.fecha = new Date(data.fecha).toISOString();
+        
+        const { error } = await supabaseClient
+            .from('eventos_mascotas')
+            .insert(data);
+        
+        if (error) throw error;
+        
+        showNotification('Evento guardado correctamente', 'success');
+        document.getElementById('formEvento').reset();
+        
+        if (calendar) {
+            calendar.refetchEvents();
+        }
+    } catch (error) {
+        showNotification('Error al guardar el evento', 'error');
+    }
 }
 
-function closeHistorialModal() {
-    document.getElementById('modalHistorial').style.display = 'none';
+// Función para formatear fechas
+function formatDate(dateString) {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
 }
 
 // ==================== EVENT LISTENERS ====================
@@ -1173,41 +1411,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
-
-// ==================== FUNCIONES DE EVENTOS ====================
-
-async function saveEvent(formData) {
-    try {
-        const data = Object.fromEntries(formData.entries());
-        data.fecha = new Date(data.fecha).toISOString();
-        
-        const { error } = await supabaseClient
-            .from('eventos_mascotas')
-            .insert(data);
-        
-        if (error) throw error;
-        
-        showNotification('Evento guardado correctamente', 'success');
-        document.getElementById('formEvento').reset();
-        
-        if (calendar) {
-            calendar.refetchEvents();
-        }
-    } catch (error) {
-        showNotification('Error al guardar el evento', 'error');
-    }
-}
-
-// Función para formatear fechas
-function formatDate(dateString) {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('es-ES', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-    });
-}
 </script>
 </body>
 </html>

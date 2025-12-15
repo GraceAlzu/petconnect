@@ -41,7 +41,7 @@ if ($mascotaId) {
         </div>
         
         <div id="chatArea" class="h-64 overflow-y-auto mb-4 p-3 border rounded-lg">
-            <!-- Mensajes aparecerán aquí -->
+            <!-- Mensajes -->
             <p class="text-gray-500 text-center">Inicia la conversación enviando un mensaje</p>
         </div>
         

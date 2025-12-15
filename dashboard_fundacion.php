@@ -650,10 +650,9 @@ $usuarioId = $_SESSION['user_id'];
 
         <!-- NAV CENTRADO -->
         <nav class="hidden md:flex gap-10 items-center absolute left-1/2 transform -translate-x-1/2">
-            <a href="dashboard_fundacion.php" class="nav-link text-white/90 hover:text-white transition font-medium">Inicio</a>
             <a href="dashboard_fundacion.php#mascotas" class="nav-link text-white/90 hover:text-white transition font-medium">Adoptar</a>
             <a href="marketplace.php" class="nav-link text-white/90 hover:text-white transition font-medium">Marketplace</a>
-            <a href="dashboard_fundacion.php#fundacionesCercanas" class="nav-link text-white/90 hover:text-white transition font-medium">Fundaciones</a>
+         
         </nav>
 
         <!-- MENÚ DERECHA -->
@@ -902,7 +901,7 @@ $usuarioId = $_SESSION['user_id'];
             <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
             <li><a href="adopta.html" class="text-gray-400 hover:text-white transition-colors">Adoptar</a></li>
             <li><a href="marketplace.html" class="text-gray-400 hover:text-white transition-colors">Marketplace</a></li>
-            <li><a href="fundaciones.html" class="text-gray-400 hover:text-white transition-colors">Fundaciones</a></li>
+            
           </ul>
         </div>
         

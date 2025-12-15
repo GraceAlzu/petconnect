@@ -384,7 +384,6 @@ body {
       <a href="dashboard.php" class="nav-link text-white/90 hover:text-white transition font-medium">Inicio</a>
       <a href="dashboard.php#mascotas" class="nav-link text-white/90 hover:text-white transition font-medium">Adoptar</a>
       <a href="marketplace.php" class="nav-link text-white/90 hover:text-white transition font-medium">Marketplace</a>
-      <a href="dashboard.php#fundacionesCercanas" class="nav-link text-white/90 hover:text-white transition font-medium">Fundaciones</a>
     </nav>
 
     <!-- MENÚ DERECHA (desktop) -->

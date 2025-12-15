@@ -799,7 +799,7 @@ $usuarioId = $_SESSION['user_id'];
         <a href="dashboard.php" class="nav-link text-white/90 hover:text-white transition font-medium">Inicio</a>
         <a href="dashboard.php#mascotas" class="nav-link text-white/90 hover:text-white transition font-medium">Adoptar</a>
         <a href="marketplace.php" class="nav-link text-white/90 hover:text-white transition font-medium">Marketplace</a>
-        <a href="dashboard.php#fundacionesCercanas" class="nav-link text-white/90 hover:text-white transition font-medium">Fundaciones</a>
+        
       </nav>
 
       <!-- MENÚ DERECHA (desktop) -->
@@ -1148,24 +1148,7 @@ $usuarioId = $_SESSION['user_id'];
       </div>
     </section>
 
-    <!-- FUNDACIONES CERCANAS -->
-    <section id="fundacionesCercanas" class="py-16 bg-white">
-      <div class="max-w-7xl mx-auto px-4">
-        <h2 class="section-title">Fundaciones cerca de ti 📍</h2>
-        <p class="section-subtitle">Conoce las organizaciones de rescate animal en tu área</p>
-        
-        <div id="mapaFundaciones" class="bg-gray-100 rounded-2xl shadow-md p-6 h-64 mb-8 flex items-center justify-center">
-          <div class="text-center text-gray-500">
-            <i class="fas fa-map-marker-alt text-4xl mb-4"></i>
-            <p>Mapa de fundaciones se cargará aquí</p>
-          </div>
-        </div>
-        
-        <div id="listaFundaciones" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Fundaciones se cargan dinámicamente -->
-        </div>
-      </div>
-    </section>
+ 
 
     <!-- CÓMO ADOPTAR -->
     <section id="como-adoptar" class="py-16 bg-gray-50">
@@ -2944,4 +2927,4 @@ mobileBtn.addEventListener("click", () => {
     </script>
 
 </body>
-</html>
+</html> 
